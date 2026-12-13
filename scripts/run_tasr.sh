@@ -1,5 +1,5 @@
 #!/bin/sh
-# TASR with the settings of the paper: 3 UAVs, data amount 1, rates = each PoI's mean arrival rate.
+# TASR with the settings of the paper: rates = each PoI's mean arrival rate; default 3 UAVs, data amount 1.
 # Default grid: both cities x AoI thresholds 40-120 slots x seeds 0-4 (50 episodes, CPU only).
 # Usage: DRLUCS_ROOT=/path/to/DRL-UCS-AoI-Threshold/DRL_UCS_AoI sh scripts/run_tasr.sh [nproc]
 # Optional: DATASETS, AOITHS, SEEDS, NUM_UAV, DELTA, LOG (results, JSON lines), PYTHON.
@@ -23,6 +23,8 @@ TPKT=$($PY -c "print(round(0.18 * $DELTA, 6))")
 SCR="{\"sweep\": \"always\", \"switch_margin\": 1.0, \"ahead\": 1, \"fresh\": 0.3, \"skip_empty\": true, \"max_tries\": 2, \"near_m\": 500, \"r_cluster_m\": 300, \"t_pkt_s\": $TPKT}"
 # lap-aware gate (rule A): sweep a territory iff 0.9 L <= threshold <= 1.55 L
 PAR='{"gate": "static", "gate_lo": 0.9, "gate_hi": 1.55, "lap_model": "l1", "lap_scale": 1.2, "steady": "sweep"}'
+# the band of the gate was set with three UAVs; other fleet sizes run the rollout alone
+if [ "$NUM_UAV" != "3" ]; then SCR='{"sweep": "off"}'; PAR='{}'; fi
 EXTRA=""
 [ "$DELTA" = "1.0" ] || EXTRA="delta=$DELTA"
 JOBS=$(mktemp)

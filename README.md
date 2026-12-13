@@ -27,7 +27,7 @@ The script appends one JSON line per episode to `logs/tasr.jsonl` and prints the
 Other settings:
 
 ```sh
-NUM_UAV=2 DATASETS=beijing AOITHS=100 sh scripts/run_tasr.sh    # fleet size
+NUM_UAV=2 DATASETS=beijing AOITHS=100 sh scripts/run_tasr.sh    # fleet size (rollout alone for U != 3)
 DELTA=1.4 DATASETS=beijing AOITHS=100 sh scripts/run_tasr.sh    # data amount
 ```
 
